@@ -1,0 +1,181 @@
+---
+import { Image } from "astro:assets";
+import image from '../../public/contact_letter.png';
+
+
+---
+
+<section id="contact" class="py-12 sm:py-20 scroll-mt-24 pt-24">
+    <div class="max-w-2xl  mx-auto px-6">
+        <div class="flex items-center justify-center gap-4 mb-4">
+            <h2
+                class="text-3xl sm:text-4xl md:text-5xl font-bold text-[#51300E] text-center"
+            >
+                Свяжитесь с нами
+            </h2>
+            <Image src={image} alt="" class="w-12 h-12 rotate-12"/>
+        </div>
+        <p class="text-center text-gray-600 text-sm sm:text-base mb-8 sm:mb-12">
+            Остались вопросы? Напишите нам и мы ответим в ближайшее время
+        </p>
+
+        <form
+            id="contact-form"
+            class="relative bg-white/60 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 shadow-lg"
+        >
+            <div
+                id="form-success"
+                class="pointer-events-none absolute left-0 right-0 -top-20 opacity-0 translate-y-4 transition-all duration-300 p-4 bg-green-100 text-green-700 rounded-xl text-center"
+            >
+                Спасибо! Ваше сообщение отправлено.
+            </div>
+            
+            <div
+                id="form-error"
+                class="pointer-events-none absolute left-0 right-0 -top-20 opacity-0 translate-y-4 transition-all duration-300 p-4 bg-red-100 text-red-700 rounded-xl text-center"
+            >
+                Что-то пошло не так. Попробуйте ещё раз.
+            </div>
+            
+            <div class="mb-6">
+                <label
+                    for="name"
+                    class="block text-sm font-medium text-[#51300E] mb-2"
+                    >Ваше имя</label
+                >
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-[#51300E] focus:outline-none transition-colors"
+                    placeholder="Как к вам обращаться?"
+                />
+            </div>
+
+            <div class="mb-6">
+                <label
+                    for="email"
+                    class="block text-sm font-medium text-[#51300E] mb-2"
+                    >Email</label
+                >
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-[#51300E] focus:outline-none transition-colors"
+                    placeholder="example@mail.com"
+                />
+            </div>
+
+            <div class="mb-6">
+                <label
+                    for="phone"
+                    class="block text-sm font-medium text-[#51300E] mb-2"
+                    >Телефон <span class="text-gray-400">(необязательно)</span
+                    ></label
+                >
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-[#51300E] focus:outline-none transition-colors"
+                    placeholder="+7 (999) 123-45-67"
+                />
+            </div>
+
+            <div class="mb-6">
+                <label
+                    for="telegram"
+                    class="block text-sm font-medium text-[#51300E] mb-2"
+                    >Telegram <span class="text-gray-400">(необязательно)</span
+                    ></label
+                >
+                <input
+                    type="text"
+                    id="telegram"
+                    name="telegram"
+                    class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-[#51300E] focus:outline-none transition-colors"
+                    placeholder="@username"
+                />
+            </div>
+
+            <div class="mb-6">
+                <label
+                    for="comment"
+                    class="block text-sm font-medium text-[#51300E] mb-2"
+                    >Комментарий</label
+                >
+                <textarea
+                    id="comment"
+                    name="comment"
+                    rows="4"
+                    required
+                    class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-[#51300E] focus:outline-none transition-colors resize-none"
+                    placeholder="Ваш вопрос или сообщение..."></textarea>
+            </div>
+            
+            <button
+                type="submit"
+                class="w-full py-4 px-6 bg-[#51300E] text-white font-bold rounded-xl transition-all duration-300 hover:bg-[#6b4423] hover:scale-[1.02]"
+            >
+                Отправить
+            </button>
+        </form>
+    </div>
+</section>
+
+<script>
+    const form = document.getElementById("contact-form") as HTMLFormElement;
+    const successMsg = document.getElementById("form-success");
+    const errorMsg = document.getElementById("form-error");
+
+    function showMessage(el) {
+        el.classList.remove("opacity-0", "translate-y-4");
+        el.classList.add("opacity-100", "translate-y-0");
+    }
+    
+    function hideMessage(el) {
+        el.classList.add("opacity-0", "translate-y-4");
+        el.classList.remove("opacity-100", "translate-y-0");
+    }
+    
+    form?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const formData = new FormData(form);
+        const data = {
+            name: String(formData.get("name") || ""),
+            email: String(formData.get("email") || ""),
+            phone: String(formData.get("phone") || ""),
+            telegram: String(formData.get("telegram") || ""),
+            comment: String(formData.get("comment") || ""),
+        };
+        console.log(data);
+        try {
+            const response = await fetch("/api/contact", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data),
+            });
+
+            if (response.ok) {
+                form.reset();
+            
+                showMessage(successMsg);
+                hideMessage(errorMsg);
+            
+                setTimeout(() => hideMessage(successMsg), 5000);
+            } else {
+                throw new Error("Failed to send");
+            }
+        }
+            catch (error) {
+                showMessage(errorMsg);
+                hideMessage(successMsg);
+            
+                setTimeout(() => hideMessage(errorMsg), 5000);
+            }
+    });
+</script>

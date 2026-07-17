@@ -1,0 +1,469 @@
+<div id="product-modal" class="fixed inset-0 z-100 hidden overflow-y-auto">
+  <div
+    id="modal-overlay"
+    class="absolute inset-0 bg-black/60 backdrop-blur-sm cursor-pointer"
+  >
+  </div>
+
+  <div class="absolute inset-0 flex items-start justify-center p-3 pt-4 pb-6 sm:items-center sm:p-4">
+    <div
+      class="modal-content relative bg-[#f5f0e8] rounded-2xl sm:rounded-3xl max-w-4xl w-full max-h-[calc(100dvh-2rem)] sm:max-h-[90vh] overflow-y-auto sm:overflow-hidden shadow-2xl transform scale-95 opacity-0 transition-all duration-300"
+    >
+      <button
+        id="modal-close"
+        class="absolute top-4 right-4 z-20 w-10 h-10 flex items-center justify-center rounded-full bg-white/80 hover:bg-white transition-colors cursor-pointer"
+      >
+        <svg
+          class="w-6 h-6 text-[#51300E]"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <button
+        id="modal-prev"
+        class="sm:absolute sm:left-2 sm:top-1/2 sm:-translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-white/80 hover:bg-white transition-colors cursor-pointer hidden sm:flex items-center justify-center"
+      >
+        <svg
+          class="w-4 h-4 sm:w-6 sm:h-6 text-[#51300E]"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M15 19l-7-7 7-7"></path>
+        </svg>
+      </button>
+
+      <button
+        id="modal-next"
+        class="sm:absolute sm:right-2 sm:top-1/2 sm:-translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-white/80 hover:bg-white transition-colors cursor-pointer hidden sm:flex items-center justify-center"
+      >
+        <svg
+          class="w-4 h-4 sm:w-6 sm:h-6 text-[#51300E]"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 5l7 7-7 7"></path>
+        </svg>
+      </button>
+
+      <div class="flex flex-col sm:flex-row">
+        <div
+          id="image-wrapper"
+          class="sm:w-1/2 aspect-square sm:aspect-[3/4] overflow-hidden relative cursor-zoom-in md:cursor-zoom-in"
+        >
+          <div
+            id="image-slider"
+            class="flex h-full transition-transform duration-300"
+          >
+            <div class="w-full h-full shrink-0 relative">
+              <img
+                id="modal-image"
+                src=""
+                alt=""
+                class="w-full h-full object-cover"
+              />
+              <div
+                id="zoom-lens"
+                class="absolute border-2 border-[#51300E] rounded-lg opacity-50 pointer-events-none hidden"
+              >
+              </div>
+              <div
+                id="zoom-result"
+                class="absolute top-0 right-0 w-full h-full bg-white shadow-xl hidden overflow-hidden"
+                style="background-repeat: no-repeat;"
+              >
+              </div>
+            </div>
+          </div>
+          <div
+            id="pagination"
+            class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2"
+          >
+          </div>
+        </div>
+
+        <div class="sm:w-1/2 p-4 sm:p-6 md:p-8 flex flex-col">
+          <h2
+            id="modal-title"
+            class="text-xl sm:text-2xl md:text-3xl font-bold text-[#51300E] mb-2 sm:mb-4"
+          >
+          </h2>
+          <p
+            class="text-gray-600 text-sm sm:text-base mb-4 sm:mb-6 grow line-clamp-3"
+          >
+            Премиальная одежда от NorDár. Качество, которое вы почувствуете.
+          </p>
+          <div
+            class="flex flex-wrap items-baseline gap-2 sm:gap-3 mb-4 sm:mb-6"
+          >
+            <span
+              id="modal-price"
+              class="text-2xl sm:text-3xl md:text-4xl font-bold text-[#51300E]"
+            ></span>
+            <span
+              id="modal-old-price"
+              class="text-base sm:text-lg md:text-xl text-gray-400 line-through hidden"
+            ></span>
+            <span
+              id="modal-discount"
+              class="bg-[#51300E] text-white text-xs sm:text-sm font-bold px-2 sm:px-3 py-1 rounded-full hidden"
+            ></span>
+          </div>
+
+          <div id="modal-sizes" class="mb-4 hidden">
+            <p class="text-sm font-medium text-[#51300E] mb-2">Размер</p>
+            <div id="modal-sizes-list" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div id="modal-colors" class="mb-6 hidden">
+            <p class="text-sm font-medium text-[#51300E] mb-2">Цвет</p>
+            <div id="modal-colors-list" class="flex flex-wrap gap-2"></div>
+            <span id="modal-color-name" class="ml-2 text-gray-600 self-center"
+            ></span>
+          </div>
+
+          <div class="flex flex-col gap-2 sm:flex-row sm:gap-3 mt-auto">
+            <button
+              id="modal-add-to-cart"
+              class="w-full sm:flex-1 py-3 sm:py-4 px-4 sm:px-6 bg-[#51300E] text-white font-bold rounded-xl transition-all duration-300 hover:bg-[#6b4423] hover:scale-[1.02] text-sm sm:text-base"
+            >
+              В корзину
+            </button>
+            <button
+              id="modal-quick-view"
+              class="w-full sm:flex-1 py-3 sm:py-4 px-4 sm:px-6 border-2 border-[#51300E] text-[#51300E] font-bold rounded-xl transition-all duration-300 hover:bg-[#51300E] hover:text-white text-sm sm:text-base"
+            >
+              Быстрый просмотр
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById("product-modal");
+  const modalContent = modal?.querySelector(".modal-content");
+  const modalOverlay = document.getElementById("modal-overlay");
+  const modalClose = document.getElementById("modal-close");
+  const modalPrev = document.getElementById("modal-prev");
+  const modalNext = document.getElementById("modal-next");
+
+  const modalImage = document.getElementById("modal-image") as HTMLImageElement;
+  const imageContainer = document.getElementById("image-wrapper");
+  const imageSlider = document.getElementById("image-slider");
+  const zoomLens = document.getElementById("zoom-lens");
+  const zoomResult = document.getElementById("zoom-result");
+  const pagination = document.getElementById("pagination");
+
+  const modalTitle = document.getElementById("modal-title");
+  const modalPrice = document.getElementById("modal-price");
+  const modalOldPrice = document.getElementById("modal-old-price");
+  const modalDiscount = document.getElementById("modal-discount");
+  const modalSizes = document.getElementById("modal-sizes");
+  const modalSizesList = document.getElementById("modal-sizes-list");
+  const modalColors = document.getElementById("modal-colors");
+  const modalColorsList = document.getElementById("modal-colors-list");
+  const modalColorName = document.getElementById("modal-color-name");
+  const modalAddToCart = document.getElementById("modal-add-to-cart");
+
+  let currentProduct: any = null;
+  let selectedSize = "";
+  let selectedColor = "";
+  let currentImageIndex = 0;
+  let productImages: string[] = [];
+
+  function updateImageNavigation() {
+    if (productImages.length <= 1) {
+      modalPrev?.classList.add("hidden");
+      modalNext?.classList.add("hidden");
+      pagination?.classList.add("hidden");
+      return;
+    }
+
+    modalPrev?.classList.remove("hidden");
+    modalNext?.classList.remove("hidden");
+    pagination?.classList.remove("hidden");
+
+    if (imageSlider) {
+      imageSlider.style.transform = `translateX(-${currentImageIndex * 100}%)`;
+    }
+
+    if (pagination) {
+      pagination.innerHTML = "";
+      productImages.forEach((_, index) => {
+        const dot = document.createElement("button");
+        dot.className = `w-2 h-2 rounded-full transition-all ${index === currentImageIndex ? "bg-[#51300E] w-4" : "bg-gray-400"}`;
+        dot.onclick = () => goToImage(index);
+        pagination.appendChild(dot);
+      });
+    }
+  }
+
+  function goToImage(index: number) {
+    currentImageIndex = index;
+    if (modalImage && productImages[index]) {
+      modalImage.src = productImages[index];
+    }
+    updateImageNavigation();
+  }
+
+  function nextImage() {
+    if (currentImageIndex < productImages.length - 1) {
+      goToImage(currentImageIndex + 1);
+    }
+  }
+
+  function prevImage() {
+    if (currentImageIndex > 0) {
+      goToImage(currentImageIndex - 1);
+    }
+  }
+
+  function openModal(product: any) {
+    if (!modal || !modalImage || !modalTitle || !modalPrice) return;
+
+    currentProduct = product;
+    productImages =
+      product.images && product.images.length > 0
+        ? product.images
+        : [product.image];
+    currentImageIndex = 0;
+
+    if (imageSlider) {
+      imageSlider.innerHTML = "";
+      productImages.forEach((img) => {
+        const slide = document.createElement("div");
+        slide.className = "w-full h-full flex-shrink-0 relative";
+        slide.innerHTML = `
+                    <img src="${img}" alt="${product.title}" class="w-full h-full object-cover" />
+                    <div id="zoom-lens" class="absolute border-2 border-[#51300E] rounded-lg opacity-50 pointer-events-none hidden"></div>
+                    <div id="zoom-result" class="absolute top-0 right-0 w-full h-full bg-white shadow-xl hidden overflow-hidden" style="background-repeat: no-repeat;"></div>
+                `;
+        imageSlider.appendChild(slide);
+      });
+    }
+
+    modalImage.src = productImages[0];
+    modalImage.alt = product.title;
+    modalTitle.textContent = product.title;
+    modalPrice.textContent = product.price + " ₽";
+
+    if (product.oldPrice) {
+      modalOldPrice!.textContent = product.oldPrice + " ₽";
+      modalOldPrice!.classList.remove("hidden");
+    } else {
+      modalOldPrice!.classList.add("hidden");
+    }
+
+    if (product.discount > 0) {
+      modalDiscount!.textContent = "-" + product.discount + "%";
+      modalDiscount!.classList.remove("hidden");
+    } else {
+      modalDiscount!.classList.add("hidden");
+    }
+
+    if (product.sizes && product.sizes.length > 0) {
+      modalSizes!.classList.remove("hidden");
+      modalSizesList!.innerHTML = "";
+      product.sizes.forEach((size: string) => {
+        const btn = document.createElement("button");
+        btn.textContent = size;
+        btn.className =
+          "px-4 py-2 rounded-lg border-2 font-medium transition-all border-gray-300 text-[#51300E] hover:border-[#51300E]";
+        btn.onclick = () => selectSize(btn, size);
+        modalSizesList!.appendChild(btn);
+      });
+      selectedSize = product.sizes[0];
+      selectSize(
+        modalSizesList!.querySelector("button") as HTMLButtonElement,
+        selectedSize,
+      );
+    } else {
+      modalSizes!.classList.add("hidden");
+    }
+
+    if (product.colors && product.colors.length > 0) {
+      modalColors!.classList.remove("hidden");
+      modalColorsList!.innerHTML = "";
+      product.colors.forEach((color: any) => {
+        const btn = document.createElement("button");
+        btn.className =
+          "w-8 h-8 rounded-full border-2 border-gray-300 transition-all";
+        btn.style.backgroundColor = color.hex;
+        btn.title = color.colorName;
+        btn.onclick = () => selectColor(btn, color.colorName);
+        modalColorsList!.appendChild(btn);
+      });
+      selectedColor = product.colors[0].colorName;
+      modalColorName!.textContent = selectedColor;
+      selectColor(
+        modalColorsList!.querySelector("button") as HTMLButtonElement,
+        selectedColor,
+      );
+    } else {
+      modalColors!.classList.add("hidden");
+    }
+
+    updateImageNavigation();
+
+    modal.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+    setTimeout(() => {
+      modalContent?.classList.remove("scale-95", "opacity-0");
+      modalContent?.classList.add("scale-100", "opacity-100");
+    }, 10);
+  }
+
+  function closeModal() {
+    modalContent?.classList.remove("scale-100", "opacity-100");
+    modalContent?.classList.add("scale-95", "opacity-0");
+    setTimeout(() => {
+      modal?.classList.add("hidden");
+      document.body.style.overflow = "";
+    }, 300);
+  }
+
+  function selectSize(btn: HTMLButtonElement, size: string) {
+    if (!btn) return;
+    modalSizesList?.querySelectorAll("button").forEach((b) => {
+      b.classList.remove("border-[#51300E]", "bg-[#51300E]", "text-white");
+      b.classList.add("border-gray-300", "text-[#51300E]");
+    });
+    btn.classList.remove("border-gray-300", "text-[#51300E]");
+    btn.classList.add("border-[#51300E]", "bg-[#51300E]", "text-white");
+    selectedSize = size;
+  }
+
+  function selectColor(btn: HTMLButtonElement, colorName: string) {
+    if (!btn) return;
+    modalColorsList?.querySelectorAll("button").forEach((b) => {
+      b.classList.remove("border-[#51300E]", "scale-110");
+      b.classList.add("border-gray-300");
+    });
+    btn.classList.remove("border-gray-300");
+    btn.classList.add("border-[#51300E]", "scale-110");
+    selectedColor = colorName;
+    modalColorName!.textContent = colorName;
+  }
+
+  function dispatchProductClick(el: Element) {
+    const productData = (el as HTMLElement).dataset.product;
+    if (productData) {
+      const product = JSON.parse(productData);
+      openModal(product);
+    }
+  }
+
+  modalOverlay?.addEventListener("click", (e) => {
+    if (e.target === modalOverlay) {
+      closeModal();
+    }
+  });
+  modalClose?.addEventListener("click", closeModal);
+  modalPrev?.addEventListener("click", prevImage);
+  modalNext?.addEventListener("click", nextImage);
+
+  modalAddToCart?.addEventListener("click", () => {
+    if (!currentProduct) return;
+
+    const productInfo = `${currentProduct.title} - ${currentProduct.price} ₽${selectedSize ? ", размер: " + selectedSize : ""}${selectedColor ? ", цвет: " + selectedColor : ""}`;
+
+    closeModal();
+
+    setTimeout(() => {
+      const contactSection = document.getElementById("contact");
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: "smooth" });
+      }
+
+      const commentField = document.getElementById("comment");
+      if (commentField) {
+        if (!commentField.value) {
+          commentField.value = "Выбранные товары:\n" + productInfo;
+        } else if (commentField.value.includes("Выбранные товары:")) {
+          commentField.value += "\n" + productInfo;
+        } else {
+          commentField.value += "\n\nВыбранные товары:\n" + productInfo;
+        }
+      }
+    }, 350);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (modal?.classList.contains("hidden")) return;
+    if (e.key === "Escape") closeModal();
+    if (e.key === "ArrowLeft") prevImage();
+    if (e.key === "ArrowRight") nextImage();
+  });
+
+  if (imageContainer) {
+    imageContainer.addEventListener("mousemove", (e) => {
+      const rect = imageContainer.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const currentSlide =
+        imageSlider?.querySelectorAll("div")[currentImageIndex];
+      const lens = currentSlide?.querySelector("#zoom-lens") as HTMLElement;
+      const result = currentSlide?.querySelector("#zoom-result") as HTMLElement;
+      const img = currentSlide?.querySelector("img") as HTMLImageElement;
+
+      if (!lens || !result || !img) return;
+
+      const lensSize = 100;
+      const zoomLevel = 2;
+
+      lens.style.width = lensSize + "px";
+      lens.style.height = lensSize + "px";
+      lens.style.left = x - lensSize / 2 + "px";
+      lens.style.top = y - lensSize / 2 + "px";
+
+      lens.classList.remove("hidden");
+      result.classList.remove("hidden");
+
+      result.style.backgroundImage = `url(${img.src})`;
+      result.style.backgroundSize =
+        rect.width * zoomLevel + "px " + rect.height * zoomLevel + "px";
+      result.style.backgroundPosition = `-${x * zoomLevel - rect.width / 2}px -${y * zoomLevel - rect.height / 2}px`;
+    });
+
+    imageContainer.addEventListener("mouseleave", () => {
+      const currentSlide =
+        imageSlider?.querySelectorAll("div")[currentImageIndex];
+      const lens = currentSlide?.querySelector("#zoom-lens");
+      const result = currentSlide?.querySelector("#zoom-result");
+      lens?.classList.add("hidden");
+      result?.classList.add("hidden");
+    });
+  }
+
+  (window as any).dispatchProductClick = dispatchProductClick;
+</script>
+
+<style>
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

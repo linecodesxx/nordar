@@ -1,0 +1,44 @@
+<div
+  id="cookie-consent"
+  class="fixed bottom-0 left-0 right-0 z-[200] bg-[#f5f0e8] border-t border-[#51300E]/20 shadow-2xl translate-y-full transition-transform duration-500 ease-in-out"
+>
+  <div class="max-w-6xl mx-auto px-4 py-4 sm:py-5 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-6">
+    <p class="text-sm text-[#51300E]/80 leading-relaxed flex-1">
+      Мы используем cookie-файлы для улучшения работы сайта. Продолжая использовать сайт, вы соглашаетесь с
+      использованием cookie.
+    </p>
+    <div class="flex gap-3 shrink-0">
+      <button
+        id="cookie-accept"
+        class="px-5 py-2 bg-[#51300E] text-white text-sm font-bold rounded-xl transition-all hover:bg-[#6b4423] hover:scale-[1.02] cursor-pointer"
+      >
+        Принять
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const KEY = "nordar_cookie_consent";
+
+    if (localStorage.getItem(KEY)) return;
+
+    const banner = document.getElementById("cookie-consent");
+    if (!banner) return;
+
+    document.body.style.setProperty("padding-bottom", `${banner.offsetHeight}px`, "important");
+
+    requestAnimationFrame(() => {
+      banner.classList.remove("translate-y-full");
+      banner.classList.add("translate-y-0");
+    });
+
+    document.getElementById("cookie-accept")?.addEventListener("click", () => {
+      localStorage.setItem(KEY, "accepted");
+      banner.classList.remove("translate-y-0");
+      banner.classList.add("translate-y-full");
+      document.body.style.paddingBottom = "0px";
+    });
+  })();
+</script>

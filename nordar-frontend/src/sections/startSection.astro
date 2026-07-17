@@ -1,0 +1,95 @@
+---
+import "../styles/global.css";
+
+interface Props {
+    logoSrc?: string;
+    logoAlt?: string;
+    heading?: string;
+    description?: string;
+}
+
+const {
+    logoSrc,
+    logoAlt = "Logo",
+    heading = "NorDár",
+    description = "",
+} = Astro.props;
+---
+
+<section
+    id="start"
+    class="relative min-h-screen flex items-center justify-center overflow-hidden"
+>
+    <div class="absolute inset-0 bg-[url('')] opacity-30"></div>
+
+    <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+        {
+            logoSrc ? (
+                <img
+                    src={logoSrc}
+                    alt={logoAlt}
+                    class="h-24 md:h-32 mx-auto mb-6 animate-fade-in"
+                />
+            ) : (
+                <img src="/logo.svg" alt="NorDár" class="h-12 mx-auto mb-5D" />
+            )
+        }
+        <!-- <h1 class="mx-auto max-w-3xl text-4xl font-bold leading-tight text-[#51300E] sm:text-5xl md:text-6xl">
+            {heading}
+        </h1> -->
+        {description && (
+            <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#51300E]/80 sm:text-lg md:text-xl">
+                {description}
+            </p>
+        )}
+        <div class="p-[14px]"></div>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a
+                href="#catalog"
+                class="group relative px-8 py-4 bg-[#51300E] text-white font-bold text-lg rounded-xl transition-all duration-300 hover:bg-[#6b4423] hover:scale-105 hover:shadow-2xl hover:shadow-[#51300E]/30"
+            >
+                Смотреть каталог
+            </a>
+            <a
+                href="#about"
+                class="px-8 py-4 border-2 border-[#51300E] text-[#51300E] font-bold text-lg rounded-xl transition-all duration-300 hover:bg-[#51300E]/10 hover:scale-105"
+            >
+                О бренде
+            </a>
+        </div>
+    </div>
+
+    <a
+        href="#catalog"
+        class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce cursor-pointer"
+    >
+        <svg
+            class="w-8 h-8 text-[#51300E] hover:text-[#6b4423] transition-colors"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+        >
+            <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+        </svg>
+    </a>
+</section>
+
+<style>
+    @keyframes fade-in {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    .animate-fade-in {
+        animation: fade-in 1s ease-out forwards;
+    }
+</style>

@@ -1,0 +1,46 @@
+---
+import '../styles/global.css'
+---
+
+<nav class="fixed top-0 left-0 right-0 bg-[#f5f0e8]/30 backdrop-blur-lg border-b border-[#51300E]/10 z-50">
+    <div class="max-w-7xl mx-auto px-4 flex justify-between items-center py-3 md:py-4">
+        <button id="menu-toggle" class="md:hidden p-2 -ml-2 text-[#51300E]" aria-label="Меню">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+        </button>
+        
+        <a href="#start" class="md:hidden"><img src="/logo.svg" alt="NorDár" class="h-8"/></a>
+        
+        <div id="menu" class="hidden md:hidden absolute top-full left-0 right-0 bg-[#f5f0e8]/95 backdrop-blur-lg shadow-lg md:static md:flex-row flex-col gap-1 p-4">
+            <a href="#start" class="block py-2 px-4 text-lg font-medium text-[#51300E] rounded-lg hover:bg-[#51300E]/10 transition-colors">Главная</a>
+            <a href="#catalog" class="block py-2 px-4 text-lg font-medium text-[#51300E] rounded-lg hover:bg-[#51300E]/10 transition-colors">Каталог</a>
+            <a href="#about" class="block py-2 px-4 text-lg font-medium text-[#51300E] rounded-lg hover:bg-[#51300E]/10 transition-colors">О нас</a>
+            <a href="#contact" class="block py-2 px-4 text-lg font-medium text-[#51300E] rounded-lg hover:bg-[#51300E]/10 transition-colors">Контакты</a>
+        </div>
+        
+        <a href="#start" class="hidden md:block"><img src="/logo.svg" alt="NorDár" class="h-10"/></a>
+        
+        <div class="hidden md:flex items-center gap-6">
+            <a href="#start" class="text-lg font-medium py-2 px-3 rounded-lg transition-colors text-[#51300E] hover:bg-[#51300E]/10">Главная</a>
+            <a href="#about" class="text-lg font-medium py-2 px-3 rounded-lg transition-colors text-[#51300E] hover:bg-[#51300E]/10">О нас</a>
+            <a href="#catalog" class="text-lg font-medium py-2 px-3 rounded-lg transition-colors text-[#51300E] hover:bg-[#51300E]/10">Каталог</a>
+            <a href="#contact" class="text-lg font-medium py-2 px-3 rounded-lg transition-colors text-[#51300E] hover:bg-[#51300E]/10">Контакты</a>
+        </div>
+    </div>
+</nav>
+
+<script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('menu');
+    
+    menuToggle?.addEventListener('click', () => {
+        menu?.classList.toggle('hidden');
+    });
+    
+    menu?.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            menu?.classList.add('hidden');
+        });
+    });
+</script>

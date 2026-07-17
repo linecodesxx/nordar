@@ -1,0 +1,79 @@
+---
+import "../styles/global.css";
+import "../scripts/cart";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getProducts } from "../lib/sanity";
+import { siteConfig, toAbsoluteUrl } from "../lib/seo";
+import Navbar from "../sections/navbar.astro";
+import Footer from "../sections/footer.astro";
+import StartSection from "../sections/startSection.astro";
+import ProductsSection from "../sections/ProductsSection.astro";
+import ProductModal from "../components/astro/ProductModal.astro";
+import AboutUsSection from "../sections/AboutUsSection.astro";
+import ContactSection from "../sections/ContactSection.astro";
+
+const pageTitle = "Премиальная одежда и каталог бренда";
+const pageDescription =
+  "NorDár — бренд премиальной одежды. На сайте представлены футболки, худи, зипки и спортивные костюмы с акцентом на качество, стиль и комфорт.";
+export const prerender = false;
+
+const products = await getProducts();
+const homepageUrl = toAbsoluteUrl("/") ?? Astro.url.href;
+const productListSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: pageTitle,
+  description: pageDescription,
+  url: homepageUrl,
+  inLanguage: siteConfig.language,
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: products.slice(0, 12).map((product, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "Product",
+        name: product.name,
+        image: product.images?.length
+          ? product.images.map((image: string) => toAbsoluteUrl(image) ?? image)
+          : product.image
+            ? [toAbsoluteUrl(product.image) ?? product.image]
+            : undefined,
+        category: product.category?.title,
+        brand: {
+          "@type": "Brand",
+          name: siteConfig.siteName,
+        },
+        offers: {
+          "@type": "Offer",
+          priceCurrency: "RUB",
+          price: product.price,
+          availability: product.inStock
+            ? "https://schema.org/InStock"
+            : "https://schema.org/OutOfStock",
+          url: homepageUrl,
+        },
+      },
+    })),
+  },
+};
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} structuredData={productListSchema}>
+    <Navbar />
+    <main>
+        <StartSection
+            description="Каталог бренда с футболками, худи, зипками и спортивными костюмами. Качество, стиль и комфорт в каждой модели."
+        />
+        <AboutUsSection />
+        <div id="catalog" class="mx-auto max-w-7xl rounded-2xl bg-white/60 px-6 pt-12 pb-12 sm:rounded-4xl">
+            <ProductsSection categorySlug="futbolki" title={'Футболки'} sectionId="t-shirts" />
+            <ProductsSection categorySlug="khudi" title={'Худм'} sectionId="hoodies" />
+            <ProductsSection categorySlug="zipki" title={'Зипки'} sectionId="ziplock" />
+            <ProductsSection categorySlug="sportivki" title={'Спортивки'} sectionId="sportwear" />
+        </div>
+        <ProductModal />
+        <!-- <ContactSection /> -->
+    </main>
+    <Footer />
+</BaseLayout>

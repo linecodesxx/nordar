@@ -1,0 +1,87 @@
+---
+import CookieConsent from "../components/astro/CookieConsent.astro";
+import { siteConfig, toAbsoluteUrl } from "../lib/seo";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title = siteConfig.defaultTitle,
+  description = siteConfig.description,
+  image = siteConfig.defaultOgImage,
+  noindex = false,
+  structuredData: pageStructuredData,
+} = Astro.props;
+
+const pathname = Astro.url.pathname;
+const canonical = toAbsoluteUrl(pathname);
+const ogImage = toAbsoluteUrl(image) ?? image;
+const pageTitle =
+  title === siteConfig.defaultTitle ? title : siteConfig.titleTemplate.replace("%s", title);
+const robotsContent = noindex ? "noindex, nofollow" : "index, follow";
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: siteConfig.siteName,
+    url: canonical ?? toAbsoluteUrl("/") ?? undefined,
+    logo: toAbsoluteUrl("/logo.svg") ?? undefined,
+    sameAs: [siteConfig.telegramUrl],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteConfig.siteName,
+    url: canonical ?? toAbsoluteUrl("/") ?? undefined,
+    inLanguage: siteConfig.language,
+    description,
+  },
+  ...(Array.isArray(pageStructuredData)
+    ? pageStructuredData
+    : pageStructuredData
+      ? [pageStructuredData]
+      : []),
+].filter((item) => Object.values(item).some(Boolean));
+---
+
+<html lang={siteConfig.language}>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content={siteConfig.themeColor} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robotsContent} />
+    <meta name="format-detection" content="telephone=no" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.siteName} />
+    <meta property="og:locale" content={siteConfig.locale} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    {canonical && <link rel="alternate" hreflang={siteConfig.countryLanguage} href={canonical} />}
+    {canonical && <link rel="alternate" hreflang="x-default" href={canonical} />}
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+    <CookieConsent />
+  </body>
+</html>

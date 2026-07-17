@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+html {
+    scroll-padding-top: 2px;
+}
+
+body, html {
+    background:#e2d5c0;
+    scroll-behavior: smooth;
+    background-image: url('/Vector 1.svg');
+    background-repeat: no-repeat;
+    background-position: top;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
